@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Letter for Irish 💌</title>
+<style>
+  body {
+    background: radial-gradient(circle at top, #ffe6f0, #ffb6c1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Poppins", sans-serif;
+  }
+
+  .envelope {
+    width: 300px;
+    height: 200px;
+    position: relative;
+    background: #ffb6c1;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+    cursor: pointer;
+    transition: transform 0.5s ease;
+  }
+
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: #ff80ab;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transition: transform 0.6s ease;
+    transform-origin: top;
+  }
+
+  .letter {
+    position: absolute;
+    width: 260px;
+    height: 150px;
+    top: 25px;
+    left: 20px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    padding: 20px;
+    transform: translateY(80px);
+    opacity: 0;
+    transition: transform 1s ease, opacity 1s ease;
+  }
+
+  .heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: hotpink;
+    transform: rotate(45deg);
+    animation: floatUp 3s ease-in infinite;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: hotpink;
+    border-radius: 50%;
+  }
+  .heart::before { top: -10px; left: 0; }
+  .heart::after { left: -10px; top: 0; }
+
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translateY(0) scale(1); }
+    50% { opacity: 1; transform: translateY(-100px) scale(1.2); }
+    100% { opacity: 0; transform: translateY(-200px) scale(0.8); }
+  }
+
+  button {
+    position: absolute;
+    bottom: -60px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #ff80ab;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    border-radius: 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+    transition: 0.3s ease;
+  }
+  button:hover {
+    background: #ff5c8d;
+  }
+</style>
+</head>
+<body>
+
+<div class="envelope" id="envelope">
+  <div class="flap" id="flap"></div>
+  <div class="letter" id="letter">
+    <p>Dearest Irish, 💖<br><br>
+   
+     If I could paint the sky,
+     I'd write your name in stars,
+    so every night, the universe remembers you.
+    
+       — Your Secret Coder 💌 </p>
+  </div>
+  <button id="openBtn">Open 💌</button>
+</div>
+
+<script>
+  const flap = document.getElementById('flap');
+  const letter = document.getElementById('letter');
+  const btn = document.getElementById('openBtn');
+  const envelope = document.getElementById('envelope');
+
+  btn.addEventListener('click', () => {
+    flap.style.transform = 'rotateX(180deg)';
+    letter.style.transform = 'translateY(-100px)';
+    letter.style.opacity = '1';
+    createHearts();
+  });
+
+  function createHearts() {
+    for (let i = 0; i < 10; i++) {
+      const heart = document.createElement('div');
+      heart.classList.add('heart');
+      heart.style.left = `${Math.random() * 300}px`;
+      heart.style.top = '150px';
+      heart.style.animationDelay = `${Math.random()}s`;
+      envelope.appendChild(heart);
+      setTimeout(() => heart.remove(), 3000);
+    }
+  }
+</script>
+
+</body>
+</html>
